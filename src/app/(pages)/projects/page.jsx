@@ -12,14 +12,16 @@ const projects = [
         github: "https://github.com/Muhtadi23/my-bike",
         live: "https://my-bike-edf11.web.app/",
         gradient: "from-cyan-500 to-blue-600",
+        tech: ["React.js", "Tailwind CSS", "Node.js", "MongoDB", "Firebase Authentication", "Stripe"]
     },
     {
         title: "Travel Js",
         description: "A travel landing page built using only HTML, CSS, and JavaScript.",
         img: "/travel.png",
-        github: null,
+        github: "https://github.com/Muhtadi23/travel-js",
         live: "https://trave-js.netlify.app",
         gradient: "from-fuchsia-500 to-purple-600",
+        tech: ["HTML5", "Vanilla CSS", "JavaScript"]
     },
     {
         title: "Space Y",
@@ -28,9 +30,9 @@ const projects = [
         github: "https://github.com/Muhtadi23/space-fix",
         live: "https://space-y-miran.netlify.app",
         gradient: "from-green-400 to-teal-500",
-    },
-]
-
+        tech: ["React.js", "CSS", "JavaScript"]
+    }
+];
 const page = () => {
     return (
         <div className="py-24 bg-gradient-to-br from-purple-900 via-indigo-900 to-black relative overflow-hidden">
@@ -98,6 +100,16 @@ const page = () => {
                                         className="mt-4 text-white/80 "
                                     >
                                         {project.description}
+                                    </motion.p>
+
+                                    <motion.p
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        initial={{ opacity: 0, y: 50 }}
+                                        transition={{ duration: 1.2, ease: "easeOut", delay: index * 0.3 }}
+                                        viewport={{ once: true }}
+                                        className="mt-2 text-white/80"
+                                    >
+                                        <span className="font-semibold">Tech:</span> {project.tech.join(", ")}
                                     </motion.p>
 
                                     <motion.div
