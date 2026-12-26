@@ -3,8 +3,8 @@ import { Mail, MapPin, Send } from "lucide-react"
 import { motion } from "motion/react"
 import { useState } from "react"
 
-// Free key from https://web3forms.com (safe to keep in browser code)
 const WEB3FORMS_KEY = "e2350243-7c04-4414-b2f6-8322d81387dd"
+//miranmuhtadi@gmail.com
 
 const ContactPage = () => {
     const [formState, setFormState] = useState({
