@@ -1,18 +1,15 @@
 "use client"
 import { Mail, MapPin, Send } from "lucide-react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { useState } from "react"
 
-const page = () => {
+const ContactPage = () => {
     const [formState, setFormState] = useState({
         name: "",
         email: "",
         subject: "",
         message: "",
     })
-
-    const [isSubmitting, setIsSubmitting] = useState(false)
-    const [submitted, setSubmitted] = useState(false)
 
     const handleChange = (e) => {
         const { name, value } = e.target
@@ -22,26 +19,12 @@ const page = () => {
         }))
     }
 
+    // Opens the visitor's email app with the message filled in
     const handleSubmit = (e) => {
         e.preventDefault()
-        setIsSubmitting(true)
-
-        // Simulate form submission
-        setTimeout(() => {
-            setIsSubmitting(false)
-            setSubmitted(true)
-
-            // Reset form after showing success message
-            setTimeout(() => {
-                setSubmitted(false)
-                setFormState({
-                    name: "",
-                    email: "",
-                    subject: "",
-                    message: "",
-                })
-            }, 3000)
-        }, 1500)
+        const { name, email, subject, message } = formState
+        const body = `${message}\n\nFrom: ${name} (${email})`
+        window.location.href = `mailto:miranmuhtadi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     }
 
     return (
@@ -136,36 +119,16 @@ const page = () => {
                             Send a Message
                         </motion.h2>
 
-                        {submitted ? (
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                className="bg-black/40 border border-green-500/30 rounded-lg p-6 text-center"
-                            >
-                                <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <svg
-                                        className="w-8 h-8 text-green-500"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                </div>
-                                <h3 className="text-xl font-semibold text-white mb-2">Message Sent!</h3>
-                                <p className="text-white/70">Thank you for reaching out. I'll get back to you soon.</p>
-                            </motion.div>
-                        ) : (
-                            <form className="space-y-4" onSubmit={handleSubmit}>
+                        <form className="space-y-4" onSubmit={handleSubmit}>
                                 <motion.div
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: 0.5 }}
                                 >
-                                    <label className="block text-white/80 mb-1">Name</label>
+                                    <label htmlFor="name" className="block text-white/80 mb-1">Name</label>
                                     <input
                                         type="text"
+                                        id="name"
                                         name="name"
                                         value={formState.name}
                                         onChange={handleChange}
@@ -179,9 +142,10 @@ const page = () => {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: 0.6 }}
                                 >
-                                    <label className="block text-white/80 mb-1">Email</label>
+                                    <label htmlFor="email" className="block text-white/80 mb-1">Email</label>
                                     <input
                                         type="email"
+                                        id="email"
                                         name="email"
                                         value={formState.email}
                                         onChange={handleChange}
@@ -195,9 +159,10 @@ const page = () => {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: 0.7 }}
                                 >
-                                    <label className="block text-white/80 mb-1">Subject</label>
+                                    <label htmlFor="subject" className="block text-white/80 mb-1">Subject</label>
                                     <input
                                         type="text"
+                                        id="subject"
                                         name="subject"
                                         value={formState.subject}
                                         onChange={handleChange}
@@ -211,8 +176,9 @@ const page = () => {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: 0.8 }}
                                 >
-                                    <label className="block text-white/80 mb-1">Message</label>
+                                    <label htmlFor="message" className="block text-white/80 mb-1">Message</label>
                                     <textarea
+                                        id="message"
                                         name="message"
                                         value={formState.message}
                                         onChange={handleChange}
@@ -229,45 +195,15 @@ const page = () => {
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                     type="submit"
-                                    disabled={isSubmitting}
                                     className="relative w-full p-3 bg-transparent border border-white/20 text-white font-semibold rounded-lg overflow-hidden group"
                                 >
                                     <span className="absolute inset-0 bg-gradient-to-r from-fuchsia-600 to-cyan-600 opacity-70 group-hover:opacity-100 transition-opacity duration-300"></span>
                                     <span className="relative flex items-center justify-center gap-2">
-                                        {isSubmitting ? (
-                                            <>
-                                                <svg
-                                                    className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                >
-                                                    <circle
-                                                        className="opacity-25"
-                                                        cx="12"
-                                                        cy="12"
-                                                        r="10"
-                                                        stroke="currentColor"
-                                                        strokeWidth="4"
-                                                    ></circle>
-                                                    <path
-                                                        className="opacity-75"
-                                                        fill="currentColor"
-                                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                                    ></path>
-                                                </svg>
-                                                Sending...
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Send size={16} />
-                                                Send Message
-                                            </>
-                                        )}
+                                        <Send size={16} />
+                                        Open in email app
                                     </span>
                                 </motion.button>
                             </form>
-                        )}
                     </div>
                 </motion.div>
             </div>
@@ -275,5 +211,5 @@ const page = () => {
     )
 }
 
-export default page
+export default ContactPage
 

@@ -1,6 +1,6 @@
 "use client"
 import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { Code2, Database, Layout, Cpu } from "lucide-react"
 import { FaReact, FaNodeJs, FaGitAlt, FaFigma } from "react-icons/fa"
 import { SiNextdotjs, SiTailwindcss, SiMongodb, SiRedux, SiFirebase, SiVercel, SiVite } from "react-icons/si"

@@ -1,12 +1,14 @@
 
 "use client"
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import Image from "next/image"
+import { useState } from "react"
 
 const projects = [
     {
         title: "Premium Rush",
+        category: "Next.js",
         description: "Premium Rush is a blog and E-commerce web application.",
         img: "/pre.png",
         github: "https://github.com/Muhtadi23/my-bike",
@@ -16,6 +18,7 @@ const projects = [
     },
     {
         title: "Travel Js",
+        category: "HTML",
         description: "A travel landing page built using only HTML, CSS, and JavaScript.",
         img: "/travel.png",
         github: "https://github.com/Muhtadi23/travel-js",
@@ -25,17 +28,42 @@ const projects = [
     },
     {
         title: "Space Y",
+        category: "Next.js",
         description: "Space Y is a landing page built using React.js.",
-        img: "/space.png",
+        img: "/Space.png",
         github: "https://github.com/Muhtadi23/space-fix",
         live: "https://space-y-miran.netlify.app",
         gradient: "from-green-400 to-teal-500",
         tech: ["React.js", "CSS", "JavaScript"]
+    },
+    {
+        title: "Jsb.Online",
+        category: "WordPress",
+        description: "A fully functional WordPress e-commerce store for Valvoline products, designed and built by me.",
+        img: "/jsb-online.png",
+        live: "https://japansolar-valvoline-62ce2c.ingress-haven.ewp.live",
+        gradient: "from-pink-500 to-rose-600",
+        tech: ["WordPress", "E-commerce"]
+    },
+    {
+        title: "YouTube Lightbox",
+        category: "PHP",
+        description: "A PHP code snippet that opens a YouTube video in a responsive lightbox when visitors click the title, thumbnail or play icon of a Video-format post. Adds a YouTube URL field to the post editor, works with Elementor listings, and replaces the previous video lightbox plugin.",
+        img: "/youtube-lightbox.png",
+        github: "https://github.com/Muhtadi23/Youtube-Lightbox",
+        gradient: "from-yellow-400 to-orange-500",
+        tech: ["PHP code snippet", "WordPress", "Elementor"]
     }
 ];
-const page = () => {
+
+const tabs = ["Next.js", "HTML", "PHP", "WordPress"];
+
+const ProjectsPage = () => {
+    const [activeTab, setActiveTab] = useState(tabs[0])
+    const visibleProjects = projects.filter((project) => project.category === activeTab)
+
     return (
-        <div className="py-24 bg-gradient-to-br from-purple-900 via-indigo-900 to-black relative overflow-hidden">
+        <div className="min-h-screen py-24 bg-gradient-to-br from-purple-900 via-indigo-900 to-black relative overflow-hidden">
             {/* Retro Grid Background */}
             <div className="absolute inset-0 z-0 opacity-20">
                 <div className="w-full h-full bg-[linear-gradient(to_right,#2c1e4a_1px,transparent_1px),linear-gradient(to_bottom,#2c1e4a_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
@@ -61,23 +89,38 @@ const page = () => {
             </motion.div>
 
             <div className="container mx-auto px-4 relative z-10">
-                {projects.map((project, index) => (
+                {/* Category Tabs */}
+                <div role="group" aria-label="Filter projects by category" className="flex flex-wrap justify-center gap-3 mb-12">
+                    {tabs.map((tab) => (
+                        <button
+                            key={tab}
+                            type="button"
+                            aria-pressed={activeTab === tab}
+                            onClick={() => setActiveTab(tab)}
+                            className={`px-5 py-2 rounded-lg border transition-colors duration-300 ${activeTab === tab
+                                ? "bg-gradient-to-r from-fuchsia-600 to-cyan-600 border-white/30 text-white"
+                                : "bg-black/60 border-white/10 text-white/80 hover:border-white/40 hover:text-white"
+                                }`}
+                        >
+                            {tab}
+                        </button>
+                    ))}
+                </div>
+
+                {visibleProjects.length === 0 && (
+                    <p className="text-center text-white/80">{activeTab} projects are coming soon.</p>
+                )}
+
+                {visibleProjects.map((project, index) => (
                     <motion.div
-                        key={index}
+                        key={project.title}
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         transition={{ duration: 0.8, delay: index * 0.2 }}
                         viewport={{ once: true }}
                         className="mb-24 relative"
                     >
-                        <div
-                            className="absolute -inset-1 bg-gradient-to-r rounded-xl opacity-50 blur-sm group-hover:opacity-75 transition duration-300 z-0"
-                            style={{
-                                backgroundImage: `linear-gradient(to right, var(--tw-gradient-stops))`,
-                                "--tw-gradient-from": project.gradient.split(" ")[0].replace("from-", ""),
-                                "--tw-gradient-to": project.gradient.split(" ")[1].replace("to-", ""),
-                            }}
-                        ></div>
+                        <div className={`absolute -inset-1 bg-gradient-to-r ${project.gradient} rounded-xl opacity-50 blur-sm z-0`}></div>
 
                         <section className="overflow-hidden grid grid-cols-1 sm:grid-cols-2 items-center gap-8 bg-black/60 backdrop-blur-sm border border-white/10 p-6 rounded-xl relative z-10">
                             <div className="p-4 md:p-8">
@@ -120,7 +163,7 @@ const page = () => {
                                         className="mt-6 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4 w-full "
                                     >
                                         {/* GitHub Button */}
-                                        {project.github ? (
+                                        {project.github && (
                                             <motion.a
                                                 href={project.github}
                                                 target="_blank"
@@ -130,21 +173,14 @@ const page = () => {
                                                 className="w-full sm:w-auto relative group"
                                             >
                                                 <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg opacity-70 group-hover:opacity-100 transition duration-300 blur-sm"></div>
-                                                <button className="relative bg-black/80 text-white px-4 py-2 w-full sm:w-auto rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base border border-white/10">
+                                                <span className="relative bg-black/80 text-white px-4 py-2 w-full sm:w-auto rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base border border-white/10">
                                                     <FaGithub className="text-purple-400" /> GitHub
-                                                </button>
+                                                </span>
                                             </motion.a>
-                                        ) : (
-                                            <button
-                                                disabled
-                                                className="bg-black/50 text-white/50 px-4 py-2 w-full sm:w-auto rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base border border-white/5"
-                                            >
-                                                <FaGithub /> GitHub
-                                            </button>
                                         )}
 
                                         {/* Live Site Button */}
-                                        <motion.a
+                                        {project.live && (<motion.a
                                             href={project.live}
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -153,10 +189,10 @@ const page = () => {
                                             className="w-full sm:w-auto relative group"
                                         >
                                             <div className="absolute -inset-0.5 bg-gradient-to-r from-fuchsia-600 to-cyan-600 rounded-lg opacity-70 group-hover:opacity-100 transition duration-300 blur-sm"></div>
-                                            <button className="relative bg-black/80 text-white px-4 py-2 w-full sm:w-auto rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base border border-white/10">
+                                            <span className="relative bg-black/80 text-white px-4 py-2 w-full sm:w-auto rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base border border-white/10">
                                                 <FaExternalLinkAlt className="text-cyan-400" /> Live Site
-                                            </button>
-                                        </motion.a>
+                                            </span>
+                                        </motion.a>)}
                                     </motion.div>
                                 </div>
                             </div>
@@ -192,5 +228,5 @@ const page = () => {
     )
 }
 
-export default page
+export default ProjectsPage
 

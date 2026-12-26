@@ -1,6 +1,6 @@
 "use client"
 import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { FaAward, FaBook } from "react-icons/fa"
 import { BiSolidInstitution } from "react-icons/bi"
 import { SlCalender } from "react-icons/sl"

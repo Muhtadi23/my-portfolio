@@ -51,6 +51,7 @@ const Navbar = () => {
                         <li key={link.path} className="group">
                             <Link
                                 href={link.path}
+                                aria-label={link.title}
                                 className={`relative flex items-center gap-2 px-2 py-2 rounded-lg duration-300 ease-in-out ${pathname === link.path ? "text-white font-semibold" : "text-white/80 hover:text-white"
                                     }`}
                             >

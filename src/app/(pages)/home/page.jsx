@@ -1,5 +1,5 @@
 "use client"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { FaGithub, FaLinkedinIn } from "react-icons/fa"
 import Image from "next/image"
 import { useEffect, useState } from "react"
@@ -81,7 +81,7 @@ const Homepage = () => {
                         transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
                         className="flex justify-center lg:justify-start gap-6 mt-8"
                     >
-                        <a href="https://github.com/Muhtadi23" target="_blank" rel="noopener noreferrer" className="relative group">
+                        <a href="https://github.com/Muhtadi23" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="relative group">
                             <div className="absolute -inset-2 rounded-lg bg-gradient-to-r from-fuchsia-500 to-fuchsia-600 opacity-70 blur-md group-hover:opacity-100 transition duration-300"></div>
                             <div className="relative bg-black/50 text-white p-3 rounded-lg border border-white/20 backdrop-blur-sm">
                                 <FaGithub className="text-2xl" />
@@ -91,6 +91,7 @@ const Homepage = () => {
                             href="https://www.linkedin.com/in/miranmuhtadi23/"
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label="LinkedIn profile"
                             className="relative group"
                         >
                             <div className="absolute -inset-2 rounded-lg bg-gradient-to-r from-cyan-500 to-cyan-600 opacity-70 blur-md group-hover:opacity-100 transition duration-300"></div>
