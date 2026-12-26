@@ -20,7 +20,7 @@ const ContactPage = () => {
             ...prev,
             [name]: value,
         }))
-    }g
+    }
 
     const [status, setStatus] = useState("idle") // idle | sending | sent | error
 
