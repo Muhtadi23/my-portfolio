@@ -3,6 +3,9 @@ import { Mail, MapPin, Send } from "lucide-react"
 import { motion } from "motion/react"
 import { useState } from "react"
 
+// Free key from https://web3forms.com (safe to keep in browser code)
+const WEB3FORMS_KEY = "e2350243-7c04-4414-b2f6-8322d81387dd"
+
 const ContactPage = () => {
     const [formState, setFormState] = useState({
         name: "",
@@ -17,14 +20,26 @@ const ContactPage = () => {
             ...prev,
             [name]: value,
         }))
-    }
+    }g
 
-    // Opens the visitor's email app with the message filled in
-    const handleSubmit = (e) => {
+    const [status, setStatus] = useState("idle") // idle | sending | sent | error
+
+    const handleSubmit = async (e) => {
         e.preventDefault()
-        const { name, email, subject, message } = formState
-        const body = `${message}\n\nFrom: ${name} (${email})`
-        window.location.href = `mailto:miranmuhtadi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        setStatus("sending")
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ access_key: WEB3FORMS_KEY, ...formState })
+            })
+            const result = await response.json()
+            if (!result.success) throw new Error(result.message)
+            setFormState({ name: "", email: "", subject: "", message: "" })
+            setStatus("sent")
+        } catch {
+            setStatus("error")
+        }
     }
 
     return (
@@ -189,6 +204,7 @@ const ContactPage = () => {
                                     ></textarea>
                                 </motion.div>
                                 <motion.button
+                                    disabled={status === "sending"}
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: 0.9 }}
@@ -200,9 +216,13 @@ const ContactPage = () => {
                                     <span className="absolute inset-0 bg-gradient-to-r from-fuchsia-600 to-cyan-600 opacity-70 group-hover:opacity-100 transition-opacity duration-300"></span>
                                     <span className="relative flex items-center justify-center gap-2">
                                         <Send size={16} />
-                                        Open in email app
+                                        {status === "sending" ? "Sending..." : "Send Message"}
                                     </span>
                                 </motion.button>
+                                <p role="status" className="text-center text-white/90">
+                                    {status === "sent" && "Message sent. Thank you!"}
+                                    {status === "error" && "Message not sent. Please email miranmuhtadi@gmail.com instead."}
+                                </p>
                             </form>
                     </div>
                 </motion.div>
