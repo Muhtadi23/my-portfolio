@@ -1,11 +1,11 @@
 "use client"
 import { useState, useEffect } from "react"
 import { motion } from "motion/react"
-import { Code2, Database, Layout, Cpu } from "lucide-react"
-import { FaReact, FaNodeJs, FaGitAlt, FaFigma } from "react-icons/fa"
+import { Code2, Database, Layout, Cpu, BarChart3 } from "lucide-react"
+import { FaReact, FaNodeJs, FaGitAlt, FaFigma, FaDatabase, FaPython } from "react-icons/fa"
 import { SiNextdotjs, SiTailwindcss, SiMongodb, SiRedux, SiFirebase, SiVercel, SiVite } from "react-icons/si"
 import { TbBrandVscode } from "react-icons/tb"
-import { BsFileEarmarkCode, BsGrid1X2 } from "react-icons/bs"
+import { BsFileEarmarkCode, BsGrid1X2, BsFileEarmarkExcel, BsBarChartFill } from "react-icons/bs"
 
 const fadeUpVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -44,6 +44,17 @@ const Skills = () => {
                 { name: "Node.js", icon: <FaNodeJs className="text-[#339933] text-xl" /> },
                 { name: "MongoDB", icon: <SiMongodb className="text-[#47A248] text-xl" /> },
                 { name: "REST APIs", icon: <BsGrid1X2 className="text-[#FF6C37] text-xl" /> },
+            ],
+        },
+        {
+            icon: <BarChart3 className="text-yellow-400 text-3xl" />,
+            title: "Data & Analytics",
+            gradient: "from-yellow-400 to-orange-500",
+            skills: [
+                { name: "SQL", icon: <FaDatabase className="text-[#4DA8DA] text-xl" /> },
+                { name: "Excel", icon: <BsFileEarmarkExcel className="text-[#21A366] text-xl" /> },
+                { name: "Power BI", icon: <BsBarChartFill className="text-[#F2C811] text-xl" /> },
+                { name: "Python", icon: <FaPython className="text-[#FFD43B] text-xl" /> },
             ],
         },
         {
@@ -90,7 +101,7 @@ const Skills = () => {
             >
                 <motion.h2
                     variants={fadeUpVariants}
-                    className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-400 drop-shadow-[0_0_5px_rgba(219,39,119,0.5)]"
+                    className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-400 drop-shadow-[0_0_5px_rgba(219,39,119,0.5)]"
                 >
                     My Skills
                 </motion.h2>
@@ -105,7 +116,7 @@ const Skills = () => {
                         animate={isHydrated ? "visible" : "hidden"}
                         variants={fadeUpVariants}
                         custom={index}
-                        className="relative group  "
+                        className="relative group md:last:odd:col-span-2"
                     >
                         {/* Card glow effect */}
                         <div
